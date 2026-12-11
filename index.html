@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Santa 2026</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #082b1b, #176b43);
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 15px 40px #0004;
+}
+
+h1 {
+    color: #ffdf91;
+    font-size: 36px;
+}
+
+.emoji {
+    font-size: 70px;
+}
+
+select, button {
+    width: 100%;
+    padding: 18px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+button {
+    background: #c62828;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+#result {
+    color: #ffdf91;
+    font-size: 42px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+#progress {
+    color: #c4e7d1;
+}
+
+.track {
+    height: 8px;
+    background: #ffffff25;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#bar {
+    height: 100%;
+    background: #ffdf91;
+    transition: width 0.3s;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="emoji">🎅🎄</div>
+    <h1>Secret Santa 2026</h1>
+    <p>Seven people. Seven gifts. One secret.</p>
+
+    <p id="progress"></p>
+
+    <div class="track">
+        <div id="bar"></div>
+    </div>
+
+    <div id="selection">
+        <h2>Who are you?</h2>
+
+        <select id="person"></select>
+
+        <button onclick="draw()">
+            🎁 Draw My Secret Santa
+        </button>
+    </div>
+
+    <div id="reveal" hidden>
+        <h2>You are buying a gift for...</h2>
+
+        <div id="result"></div>
+
+        <p>🤫 Remember your name and keep it a secret!</p>
+
+        <button onclick="nextPerson()">
+            Hide Result & Next Person
+        </button>
+    </div>
+
+    <div id="finished" hidden>
+        <div class="emoji">🎉</div>
+        <h2>Everyone has drawn!</h2>
+        <p>Happy shopping and Merry Christmas!</p>
+    </div>
+
+    <p id="error"></p>
+    <p>❄️ Merry Christmas! ❄️</p>
+
+</div>
+
+<script>
+
+const people = [
+    "Mez",
+    "Leyda",
+    "Max",
+    "Anthoni",
+    "William",
+    "Manny",
+    "Isis"
+];
+
+const storageKey = "store-secret-santa-2026";
+
+let state;
+
+function createGame() {
+    let shuffled;
+
+    do {
+        shuffled = [...people];
+
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [shuffled[i], shuffled[j]] =
+            [shuffled[j], shuffled[i]];
+        }
+
+    } while (
+        shuffled.some((name, i) => name === people[i])
+    );
+
+    return {
+        assignments: Object.fromEntries(
+            people.map((name, i) => [name, shuffled[i]])
+        ),
+        completed: []
+    };
+}
+
+function saveGame() {
+    localStorage.setItem(
+        storageKey,
+        JSON.stringify(state)
+    );
+}
+
+function loadGame() {
+    const saved = localStorage.getItem(storageKey);
+
+    if (saved) {
+        state = JSON.parse(saved);
+    } else {
+        state = createGame();
+        saveGame();
+    }
+
+    updatePage();
+}
+
+function updatePage() {
+
+    const dropdown = document.getElementById("person");
+
+    dropdown.innerHTML =
+        '<option value="">Choose your name</option>';
+
+    const remaining = people.filter(
+        name => !state.completed.includes(name)
+    );
+
+    remaining.forEach(name => {
+        dropdown.add(new Option(name, name));
+    });
+
+    document.getElementById("progress").textContent =
+        state.completed.length + " of " +
+        people.length + " people have drawn";
+
+    document.getElementById("bar").style.width =
+        (state.completed.length / people.length * 100) + "%";
+
+    document.getElementById("selection").hidden =
+        remaining.length === 0;
+
+    document.getElementById("finished").hidden =
+        remaining.length !== 0;
+}
+
+function draw() {
+
+    const name = document.getElementById("person").value;
+
+    if (!name) {
+        alert("Please choose your name!");
+        return;
+    }
+
+    if (!confirm("Are you " + name + "? You only get one draw!")) {
+        return;
+    }
+
+    try {
+        state = JSON.parse(localStorage.getItem(storageKey));
+
+        if (state.completed.includes(name)) {
+            alert("You already drew!");
+            updatePage();
+            return;
+        }
+
+        const recipient = state.assignments[name];
+
+        state.completed.push(name);
+        saveGame();
+
+        document.getElementById("result").textContent =
+            "🎁 " + recipient;
+
+        document.getElementById("selection").hidden = true;
+        document.getElementById("reveal").hidden = false;
+
+    } catch (error) {
+        alert("Unable to save your draw. Please check browser storage.");
+    }
+}
+
+function nextPerson() {
+
+    document.getElementById("result").textContent = "";
+    document.getElementById("reveal").hidden = true;
+
+    updatePage();
+}
+
+try {
+    loadGame();
+} catch (error) {
+    document.getElementById("selection").hidden = true;
+    document.getElementById("error").textContent =
+        "Browser storage is unavailable. Please use regular Safari.";
+}
+
+</script>
+
+</body>
+</html>
