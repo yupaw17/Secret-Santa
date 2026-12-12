@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Secret Santa 2026</title>
+<title>Playa Bowls South Orange Secret Santa</title>
 
 <style>
 * {
@@ -17,128 +17,328 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(145deg, #082b1b, #176b43);
+    background: linear-gradient(145deg,
+        #032d38, #087f8c, #063c48);
     font-family: Arial, sans-serif;
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 55px 20px;
+    overflow-x: hidden;
 }
 
 .card {
+    position: relative;
+    z-index: 2;
     width: 100%;
-    max-width: 500px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 25px;
-    padding: 35px;
-    box-shadow: 0 15px 40px #0004;
+    max-width: 480px;
+    padding: 25px;
+    border: 3px solid #ffe19c;
+    border-radius: 30px;
+    background: linear-gradient(145deg,
+        #06a9ae, #086c79);
+    box-shadow:
+        0 0 20px #ffd70080,
+        0 0 50px #00ffee55,
+        inset 0 0 20px #ffffff30;
+}
+
+.brand {
+    font-size: 39px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px #07535d;
+    margin: 8px 0;
+}
+
+.location {
+    letter-spacing: 6px;
+    font-size: 13px;
+    font-weight: bold;
 }
 
 h1 {
-    color: #ffdf91;
-    font-size: 36px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 47px;
+    margin: 15px 0 5px;
+    color: #ffe19c;
+    text-shadow: 0 0 15px #ffcf65;
+    animation: glow 2s infinite alternate;
 }
 
-.emoji {
-    font-size: 70px;
+.year {
+    letter-spacing: 4px;
+    color: #ffe19c;
+}
+
+.decor {
+    font-size: 43px;
+    margin: 12px 0;
+}
+
+.sparkles {
+    color: #ffe19c;
+    font-size: 24px;
+    animation: glow 1.5s infinite alternate;
+}
+
+.panel {
+    background: #fff9ef;
+    color: #086c79;
+    border-radius: 22px;
+    padding: 22px;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px #0003;
 }
 
 select, button {
     width: 100%;
-    padding: 18px;
-    margin: 12px 0;
-    border: none;
-    border-radius: 12px;
-    font-size: 20px;
+    padding: 17px;
+    margin: 10px 0;
+    border-radius: 15px;
+    font-size: 18px;
+}
+
+select {
+    border: 2px solid #12b9bc;
+    background: white;
+    color: #086c79;
 }
 
 button {
-    background: #c62828;
+    border: 2px solid #ffd98b;
+    background: linear-gradient(135deg,
+        #ff78b6, #db2875);
     color: white;
     font-weight: bold;
     cursor: pointer;
+    box-shadow: 0 0 18px #ff69b477;
+    transition: transform .2s;
+}
+
+button:active {
+    transform: scale(.96);
 }
 
 button:disabled {
-    opacity: 0.5;
-}
-
-#result {
-    color: #ffdf91;
-    font-size: 42px;
-    font-weight: bold;
-    margin: 25px 0;
-}
-
-#progress {
-    color: #c4e7d1;
+    opacity: .6;
 }
 
 .track {
-    height: 8px;
-    background: #ffffff25;
-    border-radius: 10px;
+    height: 9px;
+    background: #cde6e3;
+    border-radius: 20px;
     overflow: hidden;
 }
 
 #bar {
     height: 100%;
-    background: #ffdf91;
-    transition: width 0.3s;
+    background: linear-gradient(90deg,
+        #08bdb5, #ff69b4, #ffd700);
+    transition: width .5s;
+}
+
+#progress {
+    font-size: 13px;
+}
+
+#result {
+    font-size: 40px;
+    font-weight: 900;
+    color: #d92f80;
+    text-shadow: 0 0 15px #ffabd1;
+    overflow-wrap: anywhere;
+}
+
+.gift {
+    font-size: 90px;
+    animation: shake .35s infinite;
+}
+
+.footer {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #ffe19c;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 5;
+    border-top: 4px solid #163a30;
+    pointer-events: none;
+}
+
+.bulb {
+    width: 13px;
+    height: 23px;
+    border-radius: 45%;
+    background: var(--color);
+    box-shadow: 0 0 18px var(--color);
+    animation: blink 1.5s infinite alternate;
+    animation-delay: var(--delay);
+}
+
+.snow {
+    position: fixed;
+    top: -30px;
+    color: white;
+    pointer-events: none;
+    z-index: 3;
+    animation: fall linear infinite;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 15px;
+    z-index: 6;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes glow {
+    from { filter: brightness(.9); }
+    to { filter: brightness(1.35); }
+}
+
+@keyframes blink {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(115vh)
+            rotate(360deg);
+    }
+}
+
+@keyframes shake {
+    0%,100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
 }
 
 [hidden] {
     display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .snow, .confetti {
+        display: none;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<div class="lights" id="lights"></div>
 
-    <div class="emoji">🎅🎄</div>
-    <h1>Secret Santa 2026</h1>
-    <p>Seven people. Seven gifts. One secret.</p>
+<main class="card">
 
-    <p id="progress"></p>
-
-    <div class="track">
-        <div id="bar"></div>
+    <div class="sparkles">
+        ✦ ✧ ❄ ✨ ❄ ✧ ✦
     </div>
 
-    <div id="selection">
-        <h2>Who are you?</h2>
+    <div class="decor">🌴🎅🌴</div>
 
-        <select id="person"></select>
+    <div class="brand">PLAYA BOWLS</div>
 
-        <button onclick="draw()">
-            🎁 Draw My Secret Santa
-        </button>
+    <div class="location">
+        SOUTH ORANGE
     </div>
 
-    <div id="reveal" hidden>
-        <h2>You are buying a gift for...</h2>
+    <h1>Secret Santa</h1>
 
-        <div id="result"></div>
-
-        <p>🤫 Remember your name and keep it a secret!</p>
-
-        <button onclick="nextPerson()">
-            Hide Result & Next Person
-        </button>
+    <div class="year">
+        ✧ CHRISTMAS 2026 ✧
     </div>
 
-    <div id="finished" hidden>
-        <div class="emoji">🎉</div>
-        <h2>Everyone has drawn!</h2>
-        <p>Happy shopping and Merry Christmas!</p>
-    </div>
+    <p>Good vibes & holiday tides 🌊</p>
 
-    <p id="error"></p>
-    <p>❄️ Merry Christmas! ❄️</p>
+    <div>🍓 ✨ 🥥 ✨ 🍍</div>
 
-</div>
+    <section class="panel">
+
+        <p id="progress"></p>
+
+        <div class="track">
+            <div id="bar"></div>
+        </div>
+
+        <div id="selection">
+
+            <h2>Who's ready to sleigh? 🛷</h2>
+
+            <select id="person"
+                aria-label="Choose your name">
+            </select>
+
+            <button id="drawButton" onclick="draw()">
+                ✨ Unwrap My Secret Santa 🎁
+            </button>
+
+            <p>🤫 Keep it merry. Keep it secret.</p>
+
+        </div>
+
+        <div id="opening" hidden>
+            <div class="gift">🎁</div>
+            <h2>Unwrapping your gift...</h2>
+            <p>Santa is working his magic!</p>
+        </div>
+
+        <div id="reveal" hidden>
+
+            <div class="sparkles">✨ ✨ ✨</div>
+
+            <h2>You're shopping for...</h2>
+
+            <div id="result"></div>
+
+            <p>Remember your person and keep it a secret!</p>
+
+            <button onclick="nextPerson()">
+                Hide Result & Next Person
+            </button>
+
+        </div>
+
+        <div id="finished" hidden>
+
+            <div class="decor">🎉🎄🎉</div>
+
+            <h2>That's a wrap, Playa Fam!</h2>
+
+            <p>Everyone has drawn their Secret Santa.</p>
+
+            <p>Happy shopping! 🛍️</p>
+
+        </div>
+
+        <p id="error" role="alert"></p>
+
+    </section>
+
+    <p class="footer">
+        Merry Christmas, Playa Fam!
+    </p>
+
+    <p>❄️ 🌺 ✨ 🎄 ✨ 🌺 ❄️</p>
+
+</main>
 
 <script>
 
@@ -155,33 +355,122 @@ const people = [
 const storageKey = "store-secret-santa-2026";
 
 let state;
+let busy = false;
+
+const colors = [
+    "#ff69b4",
+    "#00ffee",
+    "#ffd700",
+    "#ff4141",
+    "#ffffff"
+];
+
+function decorate() {
+
+    for (let i = 0; i < 18; i++) {
+        const bulb = document.createElement("div");
+
+        bulb.className = "bulb";
+
+        bulb.style.setProperty(
+            "--color",
+            colors[i % colors.length]
+        );
+
+        bulb.style.setProperty(
+            "--delay",
+            (i * .17) + "s"
+        );
+
+        document.getElementById("lights")
+            .appendChild(bulb);
+    }
+
+    for (let i = 0; i < 35; i++) {
+        const snow = document.createElement("div");
+
+        snow.className = "snow";
+
+        snow.textContent =
+            ["❄", "✦", "·"][i % 3];
+
+        snow.style.left =
+            Math.random() * 100 + "vw";
+
+        snow.style.fontSize =
+            (10 + Math.random() * 15) + "px";
+
+        snow.style.animationDuration =
+            (6 + Math.random() * 10) + "s";
+
+        snow.style.animationDelay =
+            (-Math.random() * 15) + "s";
+
+        snow.style.opacity =
+            .3 + Math.random() * .7;
+
+        document.body.appendChild(snow);
+    }
+}
+
+function confetti() {
+
+    for (let i = 0; i < 80; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+        piece.style.background =
+            colors[i % colors.length];
+
+        piece.style.animationDelay =
+            Math.random() * .8 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 4000);
+    }
+}
 
 function createGame() {
+
     let shuffled;
 
     do {
         shuffled = [...people];
 
         for (let i = shuffled.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
+
+            const j = Math.floor(
+                Math.random() * (i + 1)
+            );
 
             [shuffled[i], shuffled[j]] =
-            [shuffled[j], shuffled[i]];
+                [shuffled[j], shuffled[i]];
         }
 
     } while (
-        shuffled.some((name, i) => name === people[i])
+        shuffled.some(
+            (name, i) => name === people[i]
+        )
     );
 
     return {
         assignments: Object.fromEntries(
-            people.map((name, i) => [name, shuffled[i]])
+            people.map(
+                (name, i) => [name, shuffled[i]]
+            )
         ),
         completed: []
     };
 }
 
 function saveGame() {
+
     localStorage.setItem(
         storageKey,
         JSON.stringify(state)
@@ -189,6 +478,7 @@ function saveGame() {
 }
 
 function loadGame() {
+
     const saved = localStorage.getItem(storageKey);
 
     if (saved) {
@@ -199,6 +489,17 @@ function loadGame() {
     }
 
     updatePage();
+}
+
+function updateProgress() {
+
+    document.getElementById("progress").textContent =
+        state.completed.length +
+        " of 7 Playa crew members have drawn";
+
+    document.getElementById("bar").style.width =
+        (state.completed.length / people.length * 100) +
+        "%";
 }
 
 function updatePage() {
@@ -216,75 +517,142 @@ function updatePage() {
         dropdown.add(new Option(name, name));
     });
 
-    document.getElementById("progress").textContent =
-        state.completed.length + " of " +
-        people.length + " people have drawn";
-
-    document.getElementById("bar").style.width =
-        (state.completed.length / people.length * 100) + "%";
+    updateProgress();
 
     document.getElementById("selection").hidden =
         remaining.length === 0;
 
     document.getElementById("finished").hidden =
         remaining.length !== 0;
+
+    document.getElementById("drawButton").disabled =
+        false;
 }
 
 function draw() {
 
-    const name = document.getElementById("person").value;
+    if (busy) return;
+
+    const name =
+        document.getElementById("person").value;
 
     if (!name) {
-        alert("Please choose your name!");
+        alert("Choose your name first!");
         return;
     }
 
-    if (!confirm("Are you " + name + "? You only get one draw!")) {
+    if (!confirm(
+        "Are you " + name +
+        "? You only get one draw!"
+    )) {
         return;
     }
+
+    busy = true;
 
     try {
-        state = JSON.parse(localStorage.getItem(storageKey));
+
+        state = JSON.parse(
+            localStorage.getItem(storageKey)
+        );
 
         if (state.completed.includes(name)) {
-            alert("You already drew!");
+            alert("You've already drawn!");
+            busy = false;
             updatePage();
             return;
         }
 
         const recipient = state.assignments[name];
 
-        state.completed.push(name);
-        saveGame();
+        document.getElementById("selection").hidden =
+            true;
 
-        document.getElementById("result").textContent =
-            "🎁 " + recipient;
+        document.getElementById("opening").hidden =
+            false;
 
-        document.getElementById("selection").hidden = true;
-        document.getElementById("reveal").hidden = false;
+        setTimeout(() => {
+
+            try {
+
+                state = JSON.parse(
+                    localStorage.getItem(storageKey)
+                );
+
+                if (state.completed.includes(name)) {
+                    throw new Error(
+                        "You've already drawn!"
+                    );
+                }
+
+                state.completed.push(name);
+                saveGame();
+
+                document.getElementById("opening").hidden =
+                    true;
+
+                document.getElementById("result").textContent =
+                    "🎁 " + recipient;
+
+                document.getElementById("reveal").hidden =
+                    false;
+
+                updateProgress();
+                confetti();
+
+            } catch (error) {
+
+                document.getElementById("opening").hidden =
+                    true;
+
+                alert(error.message);
+
+                busy = false;
+                loadGame();
+            }
+
+        }, 1800);
 
     } catch (error) {
-        alert("Unable to save your draw. Please check browser storage.");
+
+        busy = false;
+
+        alert("Unable to access saved draws.");
     }
 }
 
 function nextPerson() {
 
     document.getElementById("result").textContent = "";
+
     document.getElementById("reveal").hidden = true;
+
+    busy = false;
 
     updatePage();
 }
 
+window.addEventListener("storage", event => {
+
+    if (event.key === storageKey && !busy) {
+        loadGame();
+    }
+});
+
+decorate();
+
 try {
+
     loadGame();
+
 } catch (error) {
+
     document.getElementById("selection").hidden = true;
+
     document.getElementById("error").textContent =
-        "Browser storage is unavailable. Please use regular Safari.";
+        "Storage unavailable. Please use regular Safari.";
 }
 
 </script>
-
 </body>
 </html>
